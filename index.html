@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoàng Doãn Mai Thảo — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Outfit:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --green-dark: #1a2e1a;
+  --green-mid: #2d4a2d;
+  --green-light: #3d6b3d;
+  --amber: #f0a500;
+  --amber-light: #f5c842;
+  --cream: #f5f0e8;
+  --cream-dark: #e8e0d0;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #5c5c5c;
+  --max-w: 1100px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; cursor: none; }
+
+/* cursor */
+.cursor { width: 10px; height: 10px; background: var(--amber); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+.cursor-ring { width: 34px; height: 34px; border: 1.5px solid var(--amber); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: left .12s ease, top .12s ease; }
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--green-dark); padding: 0 2rem; height: 62px; display: flex; align-items: center; }
+.nav-inner { width: 100%; max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--cream); display: flex; align-items: center; gap: 7px; letter-spacing: .02em; }
+.nav-logo .star { color: var(--amber); }
+.nav-links { display: flex; align-items: center; gap: .4rem; }
+.nav-links a { color: rgba(245,240,232,.7); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: .04em; transition: color .2s; padding: .4rem .85rem; border-radius: 999px; border: 1px solid transparent; }
+.nav-links a:hover { color: var(--amber); border-color: rgba(240,165,0,.3); }
+.nav-links a.active { color: var(--amber); border-color: rgba(240,165,0,.4); }
+.nav-cta { background: var(--amber) !important; color: var(--green-dark) !important; font-weight: 600 !important; border-color: var(--amber) !important; }
+.nav-cta:hover { background: var(--amber-light) !important; border-color: var(--amber-light) !important; }
+
+/* ── PAGE NAV TABS ── */
+.page-tabs { position: fixed; top: 62px; left: 0; right: 0; z-index: 99; background: rgba(26,46,26,.96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(240,165,0,.15); display: flex; justify-content: center; gap: 0; }
+.tab-btn { background: none; border: none; color: rgba(245,240,232,.55); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: .75rem 2rem; cursor: pointer; transition: color .2s, background .2s; border-bottom: 2px solid transparent; position: relative; }
+.tab-btn:hover { color: var(--amber); background: rgba(240,165,0,.05); }
+.tab-btn.active { color: var(--amber); border-bottom-color: var(--amber); }
+.tab-btn .tab-num { font-family: 'Bebas Neue', sans-serif; font-size: .65rem; color: rgba(240,165,0,.5); margin-right: 5px; letter-spacing: .1em; }
+
+/* ── SECTION WRAPPER ── */
+.section-wrap { width: 100%; max-width: var(--max-w); margin: 0 auto; }
+section { padding: 0; }
+
+/* ── HERO ── */
+.hero { background: var(--green-dark); min-height: 100vh; padding: 124px 2rem 0; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
+.hero-inner { width: 100%; max-width: var(--max-w); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; flex: 1; padding: 4rem 0 6rem; }
+.hero-bg-text { position: absolute; right: calc(50% - 570px); top: 50%; transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 12vw, 11rem); line-height: .88; color: transparent; -webkit-text-stroke: 1.5px rgba(240,165,0,.12); pointer-events: none; user-select: none; letter-spacing: .02em; }
+.star-deco { position: absolute; color: var(--amber); }
+.star-deco.s1 { top: 22%; left: calc(50% - 500px); font-size: 2rem; animation: spin 7s linear infinite; }
+.star-deco.s2 { bottom: 26%; right: calc(50% - 460px); font-size: 1.1rem; animation: spin 11s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-label { color: var(--amber); font-size: 0.72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 8vw, 7.5rem); color: var(--cream); line-height: .9; letter-spacing: .03em; margin-bottom: 1.4rem; animation: fadeUp .8s ease both; }
+.hero-title .outline { color: transparent; -webkit-text-stroke: 2px var(--amber); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: none; } }
+.hero-bio { color: rgba(245,240,232,.6); font-size: 0.9rem; line-height: 1.75; max-width: 340px; margin-bottom: 1.8rem; font-weight: 300; animation: fadeUp .8s .18s ease both; }
+.hero-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2.2rem; animation: fadeUp .8s .32s ease both; }
+.hero-tag { background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.32); color: var(--amber); padding: .28rem .85rem; border-radius: 999px; font-size: 0.72rem; letter-spacing: .08em; font-weight: 400; }
+.hero-socials { display: flex; gap: .9rem; animation: fadeUp .8s .46s ease both; }
+.hero-soc { color: rgba(245,240,232,.5); font-size: 0.78rem; text-decoration: none; letter-spacing: .04em; transition: color .2s; font-weight: 300; }
+.hero-soc::before { content: '/'; color: var(--amber); margin-right: 3px; }
+.hero-soc:hover { color: var(--cream); }
+.hero-right { display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; }
+.portrait-wrap { width: 280px; height: 360px; position: relative; }
+.portrait-wrap::before { content: ''; position: absolute; top: 12px; left: 12px; width: 100%; height: 100%; border: 2px solid rgba(240,165,0,.2); border-radius: 4px; z-index: -1; }
+.portrait-box { width: 100%; height: 100%; background: var(--green-mid); border: 2px solid rgba(240,165,0,.28); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: hidden; position: relative; }
+.portrait-box::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(240,165,0,.04) 10px, rgba(240,165,0,.04) 11px); z-index: 1; pointer-events: none; }
+.portrait-lbl { color: rgba(240,165,0,.4); font-size: 0.68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
+.pbadge { position: absolute; background: var(--amber); color: var(--green-dark); font-size: 0.68rem; font-weight: 600; padding: .35rem .85rem; border-radius: 999px; letter-spacing: .05em; z-index: 2; }
+.pbadge.top { top: -12px; left: 20px; }
+.pbadge.bot { bottom: -12px; right: 18px; }
+.msv-badge { position: absolute; bottom: 2rem; left: 0; right: 0; display: flex; justify-content: center; }
+.msv-badge span { background: rgba(245,240,232,.06); border: 1px solid rgba(245,240,232,.13); color: rgba(245,240,232,.42); padding: .45rem 1rem; border-radius: 4px; font-size: 0.7rem; letter-spacing: .1em; font-weight: 300; }
+.scroll-btn { position: absolute; bottom: 3.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; color: rgba(245,240,232,.4); font-size: 0.68rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; font-weight: 300; animation: bob 2.6s ease infinite; }
+.scroll-btn-circle { width: 50px; height: 50px; background: var(--amber); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.scroll-btn-circle svg { width: 18px; height: 18px; stroke: var(--green-dark); fill: none; }
+@keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(7px); } }
+
+/* ── ABOUT ── */
+.about-section { background: var(--white); padding: 7rem 2rem; position: relative; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.sec-num { font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem; color: rgba(26,46,26,.05); line-height: 1; position: absolute; top: 1rem; left: 2rem; pointer-events: none; user-select: none; }
+.about-greeting { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.4rem; color: var(--green-dark); }
+.about-greeting em { font-style: italic; color: var(--amber); }
+.about-body { font-size: 0.95rem; line-height: 1.82; color: var(--text-muted); margin-bottom: 1.8rem; font-weight: 300; }
+.detail-row { display: flex; gap: 2rem; margin-bottom: 1.1rem; }
+.detail-lbl { font-size: 0.65rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: .22rem; }
+.detail-val { font-size: 0.88rem; color: var(--text-dark); font-weight: 500; }
+.about-img-wrap { position: relative; }
+.about-img-accent { position: absolute; top: -18px; right: -18px; width: 110px; height: 110px; border: 2px solid var(--amber); border-radius: 4px; z-index: 0; }
+.about-img-block { position: relative; z-index: 1; width: 100%; aspect-ratio: 3/4; max-height: 460px; background: var(--green-dark); border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.about-img-ph { display: flex; flex-direction: column; align-items: center; gap: 9px; color: rgba(245,240,232,.28); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 300; }
+.about-img-ph svg { width: 44px; height: 44px; stroke: rgba(245,240,232,.22); fill: none; }
+.about-img-block::after { content: 'DƯỢC HỌC'; position: absolute; bottom: 0; left: 0; right: 0; background: var(--amber); color: var(--green-dark); text-align: center; padding: .65rem; font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: .18em; z-index: 2; }
+
+/* ── GOAL - white bg ── */
+.goal-section { background: var(--cream-dark); padding: 7rem 2rem; position: relative; overflow: hidden; }
+.goal-section::before { content: 'MỤC TIÊU'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 9rem; color: transparent; -webkit-text-stroke: 1px rgba(26,46,26,.06); bottom: -1rem; right: calc(50% - 600px); pointer-events: none; user-select: none; letter-spacing: .05em; }
+.goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.goal-sec-num { font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem; color: rgba(26,46,26,.05); line-height: 1; position: absolute; top: 1rem; left: 2rem; pointer-events: none; user-select: none; }
+.goal-chip { display: inline-block; background: rgba(240,165,0,.12); border: 1px solid rgba(240,165,0,.35); color: #b87a00; font-size: 0.68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; padding: .28rem .85rem; border-radius: 999px; margin-bottom: 1.1rem; }
+.goal-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.8vw, 3.2rem); color: var(--green-dark); line-height: 1.15; margin-bottom: 1.3rem; font-weight: 700; }
+.goal-title em { color: var(--amber); font-style: italic; }
+.goal-body { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.8rem; font-weight: 300; }
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.pillar { background: var(--white); border: 1px solid rgba(26,46,26,.1); border-radius: 6px; padding: .9rem 1rem; }
+.pillar-icon { font-size: 1.2rem; margin-bottom: .35rem; }
+.pillar-lbl { font-size: 0.75rem; color: var(--green-dark); font-weight: 600; letter-spacing: .06em; margin-bottom: .28rem; }
+.pillar-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; font-weight: 300; }
+.goal-right { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.tombstone { width: 210px; background: var(--green-dark); border-radius: 105px 105px 8px 8px; padding: 2.8rem 1.4rem 2.2rem; text-align: center; position: relative; box-shadow: 0 0 0 10px rgba(26,46,26,.06), 0 0 0 20px rgba(26,46,26,.03); }
+.tomb-label { font-size: 0.66rem; letter-spacing: .13em; text-transform: uppercase; color: rgba(245,240,232,.45); font-weight: 600; margin-bottom: .35rem; }
+.tomb-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: var(--cream); line-height: 1.3; margin-bottom: .5rem; }
+.tomb-line { width: 36px; height: 2px; background: var(--amber); margin: .65rem auto; }
+.tomb-year { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--amber); letter-spacing: .1em; margin-bottom: .45rem; }
+.tomb-motto { font-size: 0.66rem; color: rgba(245,240,232,.5); font-style: italic; line-height: 1.5; font-weight: 300; }
+.tomb-star { color: var(--amber); margin-top: .9rem; font-size: .95rem; }
+.float-badge { position: absolute; background: var(--amber); color: var(--green-dark); font-size: 0.66rem; font-weight: 700; letter-spacing: .06em; padding: .4rem .85rem; border-radius: 999px; white-space: nowrap; }
+.float-badge.b1 { top: 8%; left: -12%; }
+.float-badge.b2 { bottom: 12%; right: -8%; }
+
+/* ── PROJECTS ── */
+.projects-section { background: var(--white); padding: 7rem 2rem; position: relative; }
+.projects-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; }
+.projects-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 4.5rem); color: var(--green-dark); line-height: .95; letter-spacing: .03em; }
+.projects-title span { color: var(--amber); }
+.projects-nav { display: flex; align-items: center; gap: .8rem; }
+.proj-nav-btn { width: 44px; height: 44px; border-radius: 50%; background: none; border: 1.5px solid var(--green-dark); color: var(--green-dark); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .25s; font-weight: 600; }
+.proj-nav-btn:hover { background: var(--green-dark); color: var(--amber); }
+.proj-page-info { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; letter-spacing: .06em; min-width: 50px; text-align: center; }
+
+/* slider */
+.proj-slider-wrap { overflow: hidden; position: relative; }
+.proj-slider { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; transition: none; }
+
+/* project card - skewed style */
+.proj-card { position: relative; background: var(--cream); border: 1px solid rgba(26,46,26,.1); border-radius: 8px; padding: 1.5rem 1.3rem 1.3rem; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; display: flex; flex-direction: column; min-height: 280px; }
+.proj-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--amber); transform: skewX(-8deg) scaleX(1.05); transform-origin: left; }
+.proj-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,46,26,.1); }
+.proj-card-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(26,46,26,.06); line-height: 1; position: absolute; bottom: .8rem; right: 1rem; }
+.proj-card-tag { display: inline-block; background: rgba(240,165,0,.12); border: 1px solid rgba(240,165,0,.3); color: #b87a00; font-size: 0.62rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .8rem; }
+.proj-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: var(--green-dark); line-height: 1.35; margin-bottom: .6rem; flex: 1; }
+.proj-card-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; margin-bottom: 1rem; }
+.proj-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+
+/* Thay thế nút upload cũ thành nút xem bài tập mới */
+.proj-upload-btn { display: flex; align-items: center; gap: 6px; background: var(--green-dark); color: var(--cream); border: none; padding: .5rem 1rem; border-radius: 999px; font-size: 0.75rem; font-family: 'Outfit', sans-serif; font-weight: 500; cursor: pointer; transition: background .2s; letter-spacing: .05em; overflow: hidden; }
+.proj-upload-btn:hover { background: var(--green-mid); color: var(--amber); }
+.proj-upload-btn svg { width: 16px; height: 16px; stroke: var(--amber); fill: none; flex-shrink: 0; }
+
+/* pagination dots */
+.proj-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
+.proj-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(26,46,26,.2); transition: background .25s, width .25s; cursor: pointer; }
+.proj-dot.active { width: 24px; border-radius: 4px; background: var(--amber); }
+
+/* ── SUMMARY ── */
+.summary-section { background: var(--green-dark); padding: 7rem 2rem; position: relative; overflow: hidden; }
+.summary-section::before { content: 'TỔNG KẾT'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 9rem; color: transparent; -webkit-text-stroke: 1px rgba(240,165,0,.07); bottom: -1rem; right: calc(50% - 600px); pointer-events: none; user-select: none; letter-spacing: .05em; }
+.summary-top { margin-bottom: 4rem; }
+.summary-chip { display: inline-block; background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.28); color: var(--amber); font-size: 0.68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; padding: .28rem .85rem; border-radius: 999px; margin-bottom: 1rem; }
+.summary-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); color: var(--cream); line-height: .9; letter-spacing: .03em; }
+.summary-title span { color: var(--amber); -webkit-text-stroke: 0; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; margin-bottom: 3rem; }
+.sum-card { background: rgba(245,240,232,.05); border: 1px solid rgba(240,165,0,.15); border-radius: 8px; padding: 1.4rem 1.3rem; position: relative; overflow: hidden; transition: background .3s; }
+.sum-card:hover { background: rgba(245,240,232,.08); }
+.sum-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+.sum-card:hover::before { transform: scaleX(1); }
+.sum-icon { font-size: 1.5rem; margin-bottom: .8rem; }
+.sum-label { font-size: 0.68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: .4rem; }
+.sum-text { font-size: 0.88rem; color: rgba(245,240,232,.65); line-height: 1.65; font-weight: 300; }
+.summary-quote { border-left: 3px solid var(--amber); padding-left: 1.5rem; margin: 3rem 0; }
+.summary-quote p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: var(--cream); font-style: italic; line-height: 1.5; font-weight: 600; }
+.summary-quote cite { display: block; margin-top: .6rem; font-size: 0.75rem; color: rgba(245,240,232,.45); font-style: normal; letter-spacing: .1em; text-transform: uppercase; font-weight: 300; }
+.summary-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+.skills-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); font-weight: 700; margin-bottom: 1.2rem; }
+.skill-row { display: flex; align-items: center; gap: 1rem; margin-bottom: .85rem; }
+.skill-name { font-size: 0.8rem; color: rgba(245,240,232,.7); font-weight: 400; min-width: 130px; }
+.skill-bar-wrap { flex: 1; background: rgba(245,240,232,.08); border-radius: 999px; height: 6px; overflow: hidden; }
+.skill-bar { height: 100%; background: var(--amber); border-radius: 999px; transition: width 1.2s ease; }
+.challenges-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); font-weight: 700; margin-bottom: 1.2rem; }
+.challenge-item { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1rem; }
+.challenge-icon { color: var(--amber); font-size: .9rem; margin-top: .1rem; flex-shrink: 0; }
+.challenge-text { font-size: 0.85rem; color: rgba(245,240,232,.6); line-height: 1.65; font-weight: 300; }
+
+/* ── FOOTER ── */
+footer { background: #111e11; padding: 2.5rem 2rem; }
+.foot-inner { width: 100%; max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.foot-logo { font-family: 'Cormorant Garamond', serif; color: var(--cream); font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.foot-logo span { color: var(--amber); }
+.foot-msv { font-size: 0.72rem; color: rgba(245,240,232,.35); letter-spacing: .1em; font-weight: 300; }
+.foot-cta { background: var(--amber); color: var(--green-dark); border: none; outline: none; padding: .55rem 1.5rem; border-radius: 999px; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background .2s; letter-spacing: .04em; }
+.foot-cta:hover { background: var(--amber-light); }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── PDF OVERLAY ── */
+#content-overlay { position: fixed; top: 0; right: -100%; width: 50%; height: 100vh; background: var(--cream); z-index: 1000; transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-left: 2px solid var(--amber); display: flex; flex-direction: column; box-shadow: -15px 0 40px rgba(0,0,0,0.15); }
+#content-overlay.active { right: 0; }
+.overlay-header { padding: 1.2rem 2rem; background: var(--green-dark); display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--amber); }
+.overlay-title { font-family: 'Bebas Neue', sans-serif; color: var(--cream); font-size: 1.5rem; letter-spacing: .05em; }
+.close-overlay-btn { background: var(--amber); color: var(--green-dark); border: none; padding: 0.4rem 1.2rem; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 600; border-radius: 999px; cursor: pointer; transition: all .2s; }
+.close-overlay-btn:hover { background: var(--amber-light); transform: scale(1.05); }
+#content-container { flex: 1; width: 100%; height: 100%; background: var(--cream-dark); }
+#pdf-viewer { width: 100%; height: 100%; border: none; }
+
+/* Responsiveness for overlay */
+@media (max-width: 900px) { #content-overlay { width: 80%; } }
+@media (max-width: 600px) { #content-overlay { width: 100%; border-left: none; } }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="star">✦</span> Mai Thảo</div>
+    <div class="nav-links">
+      <a href="#portfolio" class="nav-cta">Liên hệ ↗</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-tabs">
+  <button class="tab-btn active" onclick="scrollTo('hero')"><span class="tab-num">01</span> Giới thiệu</button>
+  <button class="tab-btn" onclick="scrollTo('projects')"><span class="tab-num">02</span> Dự án</button>
+  <button class="tab-btn" onclick="scrollTo('summary')"><span class="tab-num">03</span> Tổng kết</button>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-bg-text">PORTFOLIO<br>PORTFOLIO<br>PORTFOLIO</div>
+  <span class="star-deco s1">✦</span>
+  <span class="star-deco s2">✦</span>
+  <div class="hero-inner">
+    <div style="position:relative;z-index:2">
+      <p class="hero-label">Sinh viên Dược học · MSV 25100392</p>
+      <h1 class="hero-title">HOÀNG<br>DOÃN<br><span class="outline">MAI THẢO</span></h1>
+      <p class="hero-bio">Dược sĩ tương lai với đam mê thiết kế và âm nhạc. Kết hợp tư duy kỹ thuật với khả năng sáng tạo.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Dược học</span>
+        <span class="hero-tag">Thiết kế</span>
+        <span class="hero-tag">Âm nhạc</span>
+        <span class="hero-tag">Kỹ năng số</span>
+      </div>
+      <div class="hero-socials">
+        <a class="hero-soc" href="#">MSV: 25100392</a>
+        <a class="hero-soc" href="#">Dược học</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="portrait-wrap">
+        <div class="portrait-box">
+          <img src="7b2efe0f-1401-44ed-8c50-470c041918a0.jpg" alt="Hoàng Doãn Mai Thảo" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+        </div>
+        <span class="pbadge top">Dược học</span>
+        <span class="pbadge bot">2025 — Nay</span>
+      </div>
+    </div>
+  </div>
+  <div class="msv-badge"><span>MSV · 25100392</span></div>
+  <a class="scroll-btn" href="#about">
+    <div class="scroll-btn-circle"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+    Lướt xuống
+  </a>
+</section>
+
+<section class="about-section reveal" id="about">
+  <span class="sec-num">01</span>
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div>
+        <h2 class="about-greeting">Xin chào,<br>em là <em>Mai Thảo!</em></h2>
+        <p class="about-body">Em là Hoàng Doãn Mai Thảo, sinh viên ngành Dược học với niềm đam mê mạnh mẽ với thiết kế và âm nhạc. Em tin rằng một dược sĩ giỏi không chỉ cần kiến thức chuyên môn vững vàng mà còn cần tư duy sáng tạo và khả năng ứng dụng công nghệ trong thực tiễn.</p>
+        <div class="detail-row">
+          <div><p class="detail-lbl">Họ và tên</p><p class="detail-val">Hoàng Doãn Mai Thảo</p></div>
+          <div><p class="detail-lbl">Mã sinh viên</p><p class="detail-val">25100392</p></div>
+        </div>
+        <div class="detail-row">
+          <div><p class="detail-lbl">Ngành học</p><p class="detail-val">Dược học</p></div>
+          <div><p class="detail-lbl">Sở thích</p><p class="detail-val">Thiết kế · Âm nhạc</p></div>
+        </div>
+      </div>
+      <div class="about-img-wrap">
+        <div class="about-img-accent"></div>
+        <div class="about-img-block">
+          <img src="download.jpg" alt="Hoàng Doãn Mai Thảo - Thực hành" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="goal-section reveal" id="goal">
+  <span class="goal-sec-num">02</span>
+  <div class="section-wrap">
+    <div class="goal-grid">
+      <div>
+        <span class="goal-chip">Mục tiêu & Định hướng</span>
+        <h2 class="goal-title">Dược sĩ của<br><em>tương lai</em><br>sáng tạo.</h2>
+        <p class="goal-body">Em đặt mục tiêu nắm vững các kiến thức cốt lõi chuyên ngành và liên tục cập nhật công nghệ mới. Định hướng của em là trở thành một dược sĩ có thể kết hợp nền tảng tư duy kỹ thuật với khả năng sáng tạo để tạo ra các giải pháp có tính ứng dụng cao.</p>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-icon">💊</div><p class="pillar-lbl">Chuyên môn</p><p class="pillar-desc">Kiến thức Dược học vững chắc, cập nhật liên tục</p></div>
+          <div class="pillar"><div class="pillar-icon">🎨</div><p class="pillar-lbl">Sáng tạo</p><p class="pillar-desc">Tư duy thiết kế ứng dụng vào giải pháp y tế</p></div>
+          <div class="pillar"><div class="pillar-icon">💻</div><p class="pillar-lbl">Công nghệ</p><p class="pillar-desc">Kỹ năng số, công cụ hiện đại trong Dược</p></div>
+          <div class="pillar"><div class="pillar-icon">🚀</div><p class="pillar-lbl">Ứng dụng</p><p class="pillar-desc">Giải pháp thực tế, tác động cộng đồng</p></div>
+        </div>
+      </div>
+      <div class="goal-right">
+        <span class="float-badge b1">Năm 2025</span>
+        <div class="tombstone">
+          <p class="tomb-label">Portfolio của</p>
+          <p class="tomb-name">Hoàng Doãn<br>Mai Thảo</p>
+          <div class="tomb-line"></div>
+          <p class="tomb-year">2025 — ∞</p>
+          <p class="tomb-motto">"Kết hợp tư duy kỹ thuật<br>với khả năng sáng tạo"</p>
+          <p class="tomb-star">✦</p>
+        </div>
+        <span class="float-badge b2">Dược học ✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-section reveal" id="projects">
+  <span class="sec-num">03</span>
+  <div class="section-wrap">
+    <div class="projects-header">
+      <div>
+        <h2 class="projects-title">TRANG<br><span>DỰ ÁN</span></h2>
+      </div>
+      <div class="projects-nav">
+        <button class="proj-nav-btn" id="prevBtn" onclick="prevPage()">&#8249;</button>
+        <span class="proj-page-info" id="pageInfo">1 / 2</span>
+        <button class="proj-nav-btn" id="nextBtn" onclick="nextPage()">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="proj-slider-wrap">
+      <div class="proj-slider" id="projSlider">
+
+        <div class="proj-card">
+          <div class="proj-card-num">01</div>
+          <span class="proj-card-tag">Bài tập 1 · Bài 1</span>
+          <h3 class="proj-card-title">Máy tính và các thiết bị ngoại vi</h3>
+          <p class="proj-card-desc">Tìm hiểu cấu trúc máy tính, phân loại thiết bị ngoại vi và ứng dụng trong thực tế.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(1, 'Máy tính và thiết bị ngoại vi')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-num">02</div>
+          <span class="proj-card-tag">Bài tập 2 · Bài 2</span>
+          <h3 class="proj-card-title">Khai thác dữ liệu và thông tin</h3>
+          <p class="proj-card-desc">Phương pháp thu thập, xử lý và phân tích dữ liệu trong môi trường số.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(2, 'Khai thác dữ liệu và thông tin')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-num">03</div>
+          <span class="proj-card-tag">Bài tập 2 · Bài 3</span>
+          <h3 class="proj-card-title">Tổng quan về trí tuệ nhân tạo</h3>
+          <p class="proj-card-desc">Khái niệm, lịch sử phát triển và ứng dụng của AI trong lĩnh vực y tế và Dược.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(3, 'Tổng quan về trí tuệ nhân tạo')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-num">04</div>
+          <span class="proj-card-tag">Bài tập 3 · Bài 4</span>
+          <h3 class="proj-card-title">Giao tiếp và hợp tác trong môi trường số</h3>
+          <p class="proj-card-desc">Kỹ năng cộng tác trực tuyến, công cụ giao tiếp số và làm việc nhóm hiệu quả.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(4, 'Giao tiếp và hợp tác trong môi trường số')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 4</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-num">05</div>
+          <span class="proj-card-tag">Bài tập 2 · Bài 5</span>
+          <h3 class="proj-card-title">Sáng tạo nội dung số</h3>
+          <p class="proj-card-desc">Thiết kế, biên tập và xuất bản nội dung số trên các nền tảng kỹ thuật số hiện đại.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(5, 'Sáng tạo nội dung số')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 5</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-num">06</div>
+          <span class="proj-card-tag">Bài tập 4 · Bài 6</span>
+          <h3 class="proj-card-title">An toàn và liêm chính học thuật trong môi trường số</h3>
+          <p class="proj-card-desc">Quy tắc đạo đức, bảo mật thông tin và sử dụng tài nguyên số một cách liêm chính.</p>
+          <div class="proj-card-footer">
+            <button class="proj-upload-btn" onclick="openExercise(6, 'An toàn và liêm chính học thuật')">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Xem bài tập 6</span>
+            </button>
+          </div>
+        </div>
+
+      </div></div>
+
+    <div class="proj-dots">
+      <div class="proj-dot active" onclick="goPage(0)"></div>
+      <div class="proj-dot" onclick="goPage(1)"></div>
+    </div>
+  </div>
+</section>
+
+<section class="summary-section reveal" id="summary">
+  <div class="section-wrap">
+    <div class="summary-top">
+      <span class="summary-chip">Trang 03 · Tổng kết</span>
+      <h2 class="summary-title">NHÌN LẠI<br>HÀNH TRÌNH <span>✦</span></h2>
+    </div>
+
+    <div class="summary-grid">
+      <div class="sum-card">
+        <div class="sum-icon">💡</div>
+        <p class="sum-label">Trải nghiệm</p>
+        <p class="sum-text">Quá trình thực hiện Portfolio giúp em hệ thống lại toàn bộ kiến thức đã học và nhìn nhận rõ hơn về hành trình phát triển bản thân.</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🎯</div>
+        <p class="sum-label">Kiến thức & Kỹ năng</p>
+        <p class="sum-text">Em đã nắm vững kỹ năng số từ cơ bản đến nâng cao: khai thác dữ liệu, AI, an toàn số, và sáng tạo nội dung chuyên nghiệp.</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🏆</div>
+        <p class="sum-label">Điểm tự hào nhất</p>
+        <p class="sum-text">Khả năng kết hợp tư duy chuyên môn Dược học với kỹ năng số để xây dựng một Portfolio hoàn chỉnh, chuyên nghiệp.</p>
+      </div>
+    </div>
+
+    <div class="summary-quote">
+      <p>"Mỗi bài tập không chỉ là một nhiệm vụ — đó là một bước nhỏ trên hành trình trở thành dược sĩ của tương lai."</p>
+      <cite>— Hoàng Doãn Mai Thảo · MSV 25100392</cite>
+    </div>
+
+    <div class="summary-bottom">
+      <div>
+        <h3 class="skills-title">Kỹ năng đã học được</h3>
+        <div class="skill-row"><span class="skill-name">Khai thác dữ liệu</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85" style="width:0%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Sáng tạo nội dung số</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90" style="width:0%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Ứng dụng AI</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="75" style="width:0%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Giao tiếp số</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88" style="width:0%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">An toàn học thuật</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92" style="width:0%"></div></div></div>
+      </div>
+      <div>
+        <h3 class="challenges-title">Thách thức đã vượt qua</h3>
+        <div class="challenge-item"><span class="challenge-icon">✦</span><p class="challenge-text">Cân bằng giữa việc học chuyên ngành Dược và hoàn thiện các bài tập kỹ năng số.</p></div>
+        <div class="challenge-item"><span class="challenge-icon">✦</span><p class="challenge-text">Tự học các công cụ thiết kế và xây dựng Portfolio từ con số không.</p></div>
+        <div class="challenge-item"><span class="challenge-icon">✦</span><p class="challenge-text">Trình bày thông tin khoa học một cách sáng tạo, dễ tiếp cận và chuyên nghiệp.</p></div>
+        <div class="challenge-item"><span class="challenge-icon">✦</span><p class="challenge-text">Áp dụng tư duy phản biện để đánh giá nguồn thông tin số một cách liêm chính.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo"><span>✦</span> Hoàng Doãn Mai Thảo</div>
+    <p class="foot-msv">MSV: 25100392 · Dược học · 2025</p>
+    <button class="foot-cta">Liên hệ ↗</button>
+  </div>
+</footer>
+
+<div id="content-overlay" class="hidden">
+    <div class="overlay-header">
+        <span class="overlay-title" id="overlay-title">Bài tập</span>
+        <button class="close-overlay-btn" onclick="closeContent()">Đóng ✕</button>
+    </div>
+    <div id="content-container">
+        <iframe id="pdf-viewer" src=""></iframe>
+    </div>
+</div>
+
+<script>
+/* cursor */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 70);
+});
+
+/* scroll to */
+function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+/* active tab on scroll */
+const sections = ['hero','projects','summary'];
+const tabs = document.querySelectorAll('.tab-btn');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      tabs.forEach(t => t.classList.remove('active'));
+      if (id === 'hero' || id === 'about' || id === 'goal') tabs[0].classList.add('active');
+      else if (id === 'projects') tabs[1].classList.add('active');
+      else if (id === 'summary') tabs[2].幕classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+['hero','about','goal','projects','summary'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) io.observe(el);
+});
+
+/* reveal */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* project pagination - show 3 per page, 2 pages */
+const allCards = Array.from(document.querySelectorAll('.proj-card'));
+const CARDS_PER_PAGE = 3;
+let currentPage = 0;
+const totalPages = Math.ceil(allCards.length / CARDS_PER_PAGE);
+
+function renderPage(page) {
+  allCards.forEach((card, i) => {
+    const inPage = Math.floor(i / CARDS_PER_PAGE) === page;
+    card.style.display = inPage ? 'flex' : 'none';
+    if (inPage) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      setTimeout(() => { card.style.transition = 'opacity .4s ease, transform .4s ease'; card.style.opacity = '1'; card.style.transform = 'none'; }, 30 + (i % 3) * 80);
+    }
+  });
+  document.getElementById('pageInfo').textContent = (page + 1) + ' / ' + totalPages;
+  document.querySelectorAll('.proj-dot').forEach((d, i) => d.classList.toggle('active', i === page));
+  document.getElementById('prevBtn').style.opacity = page === 0 ? '.3' : '1';
+  document.getElementById('nextBtn').style.opacity = page === totalPages - 1 ? '.3' : '1';
+  currentPage = page;
+}
+
+function prevPage() { if (currentPage > 0) renderPage(currentPage - 1); }
+function nextPage() { if (currentPage < totalPages - 1) renderPage(currentPage + 1); }
+function goPage(p) { renderPage(p); }
+
+renderPage(0);
+
+/* skill bars animate on scroll */
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const sumSec = document.getElementById('summary');
+if (sumSec) skillObs.observe(sumSec);
+
+/* ── MỞ & ĐÓNG PDF OVERLAY ── */
+function openExercise(fileIndex, title) {
+    const viewer = document.getElementById('pdf-viewer');
+    const overlayTitle = document.getElementById('overlay-title');
+    
+    // Gán file tương ứng (ht1.pdf, ht2.pdf, ...)
+    viewer.src = `ht${fileIndex}.pdf`;
+    overlayTitle.textContent = `BÀI TẬP ${fileIndex} · ${title}`;
+    
+    // Mở khung
+    document.getElementById('content-overlay').classList.add('active');
+}
+
+function closeContent() {
+    // Đóng khung
+    document.getElementById('content-overlay').classList.remove('active');
+    
+    // Tùy chọn: Xóa src iframe sau khi đóng để giải phóng bộ nhớ
+    setTimeout(() => {
+        document.getElementById('pdf-viewer').src = "";
+    }, 500); // 500ms tương ứng với thời gian transition trong CSS
+}
+</script>
+</body>
+</html>
